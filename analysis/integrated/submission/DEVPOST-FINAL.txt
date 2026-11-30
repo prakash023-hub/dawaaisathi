@@ -44,15 +44,18 @@ lookup and report behavior; DawaaiSathi browser speech/transcription and note MV
 Extension implemented in this codebase: bounded hybrid ambiguity review, candidate
 membership/expiry checks, actual-route UI, cloud consent, review provenance, and
 structured voice/text capture connected by a limited explicit handoff.
-Eligible-period start/end dates: NOT CONFIRMED. The inherited Git branch has no
-commits, so it cannot establish build dates. Entrant must supply real dated records
-and verify which changes were completed after Nov 11 before submitting this claim.
+Eligible-period feature start/end dates: NOT CONFIRMED. The public repository's
+initial upload is commit 768b52b03d3aa1240e6497dc4a6a179f13b47ace, dated
+2026-11-30 18:09:34 UTC. An upload timestamp is not proof of feature creation dates.
+Entrant must supply dated records of changes during the official submission period.
 
 HONEST LIMITS
 The latest requested agent inspection observed actual on_device review with
 simulated confirmations and saved JSON, plus consented in_cloud UNRESOLVED. See
 CURRENT-VERIFICATION.txt and source hashes. This is not clinical validation.
-Microphone/audio, Docker and cloud-selected-candidate export remain unverified. No accuracy/user
+The entrant reported repeated microphone turns returning no words; reliable voice
+capture is not established. Audible read-aloud, Docker execution and a cloud-selected-
+candidate export remain unverified. No accuracy/user
 numbers, clinical validation, diagnosis, dose approval or interaction verdicts.
 Browser Web Speech may use remote audio services; only candidate-model inference
 can run on-device. The whole app is not offline or guaranteed local/private.
@@ -60,10 +63,15 @@ Latin-script terminology and strength/formulation/concentration coverage are lim
 The entrant confirms Wispr Flow was NOT used; development used Codex. No Wispr
 API is integrated. Optional legacy translation is outside this demo.
 
-REQUIRED BEFORE SUBMISSION
-Confirm build dates and actual manual results; obtain rights-holder ownership/license approval; install
-root LICENSE/NOTICE; publish reviewed source and run instructions; supply public
-repository URL and a public English/subtitled YouTube demo <=3:00. Repository/video
-URLs are not yet available. The entrant cannot currently certify licensing
-authority; this is a blocker, not merely a missing file. Hosted judge access is encouraged, not configured here.
+SUBMISSION STATUS — FACTS STILL NEEDED
+Public source: https://github.com/prakash023-hub/dawaaisathi
+Root Apache-2.0 LICENSE is present. Ownership/licensing authority remains unresolved;
+the file alone does not establish rights. Root NOTICE was not present at review;
+retain required upstream notices and third-party data terms.
+Confirm feature build dates and the eligible-period contribution summary.
+A supplied local recording is 2:42. Sampled frames show ON_DEVICE review, human
+confirmation and label evidence. Full narration and public upload are not verified.
+YouTube URL: NOT PROVIDED. Upload an accessible English/subtitled video <=3:00.
+Provide project testing access/instructions and complete all Devpost fields.
+Do not claim all checks passed, reliable voice recognition, or clinical validation.
 Official rules: https://firebasehybridaihackathon.devpost.com/rules
