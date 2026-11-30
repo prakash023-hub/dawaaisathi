@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5f0" />
+    <meta name="description" content="A voice-first way to prepare a medicine list for a pharmacist." />
+    <title>DawaaiSathi — Your medicine list, heard</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="DawaaiSathi home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>Dawaai<span class="brand-light">Sathi</span></span>
+        </a>
+        <span class="topbar-note"><span class="status-dot"></span> Your voice-first medicine companion</span>
+      </header>
+
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> MADE FOR YOU AND YOUR FAMILY</div>
+            <h1 id="hero-title">Your medicine list,<br /><span>heard clearly.</span></h1>
+            <p class="hero-description">Say the names of the medicines you take. We’ll help you make a list to review with your pharmacist.</p>
+            <div class="hero-points">
+              <span><span class="check-icon">✓</span> Speak in your language</span>
+              <span><span class="check-icon">✓</span> Review before sharing</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="pill-card pill-card-back"><span class="pill-shape"></span></div>
+            <div class="voice-card">
+              <div class="voice-card-top"><span class="voice-wave-icon">〰</span><span>YOUR VOICE</span></div>
+              <div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="voice-card-bottom">One medicine at a time</div>
+            </div>
+            <div class="pill-card pill-card-front"><span class="pill-shape"></span></div>
+            <div class="sparkle sparkle-a">✳</div><div class="sparkle sparkle-b">✦</div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Medicine list builder">
+          <div class="section-heading">
+            <div>
+              <div class="step-label"><span>01</span> YOUR MEDICINE LIST</div>
+              <h2>Let’s start with what you take</h2>
+              <p>Say each name as you know it. You can fix the words before you continue.</p>
+            </div>
+            <label class="language-picker">SPEAKING LANGUAGE
+              <select id="language" aria-label="Choose speaking language">
+                <option value="en-IN">English</option>
+                <option value="ta-IN">தமிழ் · Tamil</option>
+                <option value="hi-IN">हिन्दी · Hindi</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="capture-card">
+            <div class="capture-header">
+              <div class="capture-icon" aria-hidden="true">♩</div>
+              <div><strong>Speak your list</strong><span>For example: “I take the tablets my doctor gave me in the morning.”</span></div>
+            </div>
+            <div class="mic-row">
+              <button class="mic-button" id="mic-button" type="button" aria-label="Start speaking">
+                <svg class="mic-symbol" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <span id="mic-label">Start speaking</span>
+              </button>
+              <span class="mic-hint" id="mic-status" role="status" aria-live="polite">Tap the button, speak, then tap Stop.</span>
+            </div>
+            <label class="transcript-label" for="transcript">WHAT I HEARD <span>— edit anything that isn’t right</span></label>
+            <textarea id="transcript" rows="4" placeholder="Your words will appear here. You can also type if the microphone is unavailable."></textarea>
+            <div class="capture-footer">
+              <span class="privacy-note"><span aria-hidden="true">◈</span> Demo only: browser speech services may process audio remotely. Avoid real patient details.</span>
+              <button class="primary-button" id="confirm-button" type="button">Review my list <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="review-section hidden" id="review-section" aria-labelledby="review-title" aria-live="polite">
+          <div class="section-heading review-heading">
+            <div>
+              <div class="step-label"><span>02</span> CHECK BEFORE YOU SHARE</div>
+              <h2 id="review-title">Does this list look right?</h2>
+              <p>This is your own medicine list, ready for a pharmacist to review with you.</p>
+            </div>
+            <button class="text-button" id="edit-button" type="button">← Edit my words</button>
+          </div>
+          <div class="review-grid">
+            <article class="list-card">
+              <div class="card-kicker"><span class="card-icon">▤</span> YOUR WORDS</div>
+              <p class="confirmed-list" id="confirmed-list"></p>
+              <div class="card-actions">
+                <button class="secondary-button" id="speak-button" type="button"><span aria-hidden="true">◖</span> Read this aloud</button>
+                <button class="secondary-button" id="copy-button" type="button"><span aria-hidden="true">▢</span> Copy list</button>
+                <button class="secondary-button" id="download-button" type="button"><span aria-hidden="true">↓</span> Download review note</button>
+              </div>
+            </article>
+            <article class="pharmacist-card">
+              <div class="card-kicker"><span class="card-icon pharmacist-icon">✚</span> ASK YOUR PHARMACIST</div>
+              <h3>Take this list to your next conversation.</h3>
+              <ul>
+                <li>Can you confirm each medicine name and strength?</li>
+                <li>Can you check that these instructions match my prescription?</li>
+                <li>Is there anything else I should add to this list?</li>
+              </ul>
+              <div class="safety-note"><span aria-hidden="true">ⓘ</span><span>DawaaiSathi records what you said. A pharmacist or doctor should verify medicine details and advice.</span></div>
+            </article>
+          </div>
+          <div class="review-bottom">
+            <button class="clear-button" id="clear-button" type="button">Clear this list</button>
+            <span class="review-ready"><span class="status-dot"></span> Ready to review with a pharmacist</span>
+          </div>
+        </section>
+
+        <section class="how-it-works" aria-label="How DawaaiSathi works">
+          <div class="how-step"><span class="how-number">1</span><div><strong>Speak naturally</strong><p>Use the language that feels easiest.</p></div></div>
+          <span class="how-arrow" aria-hidden="true">→</span>
+          <div class="how-step"><span class="how-number">2</span><div><strong>Check the words</strong><p>Correct the transcript before continuing.</p></div></div>
+          <span class="how-arrow" aria-hidden="true">→</span>
+          <div class="how-step"><span class="how-number">3</span><div><strong>Review together</strong><p>Take your list to a pharmacist.</p></div></div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>DAWAAISATHI</span><span>Speak freely. Review together.</span><span class="footer-disclaimer">A medicine-list helper — not medical advice.</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/src/app.js" defer></script>
+  </body>
+</html>

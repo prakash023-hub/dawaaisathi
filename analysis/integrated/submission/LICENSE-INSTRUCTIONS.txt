@@ -1,0 +1,22 @@
+Where the license goes — instructions only, not a grant
+
+After actual rights holders confirm ownership/permission and authorize a source
+license, put a file named LICENSE at the repository root, alongside README.md,
+Dockerfile and compose.yaml. Apache-2.0 is preferred by the Hybrid rules.
+A separate root NOTICE should retain required attributions and state that bundled
+DailyMed label data and any other third-party materials keep their own terms.
+Do not claim a source-code license relicenses labels, dependencies or other data.
+
+GitHub UI, only after rights/approval are resolved:
+Repository -> Add file -> Create new file -> name it LICENSE -> Choose a license
+template -> Apache License 2.0 -> review -> commit/propose. Add approved NOTICE
+separately. GitHub detects a recognized root license and displays it on the repo.
+https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/adding-a-license-to-a-repository
+
+Current blocker: the entrant previously said they cannot confirm ownership or grant
+permission for either complete codebase. Asking where to put LICENSE does not
+resolve that. Obtain the real source/provenance and permission first. For copied
+open-source components retain original compatible terms/notices; do not erase them.
+Draft reference text remains in the full archive's approval-drafts folder. Those
+drafts do not satisfy the hackathon's active open-source-license requirement.
+No license, NOTICE, repository publication or ownership declaration was made here.

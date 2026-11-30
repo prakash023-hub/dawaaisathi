@@ -1,0 +1,13 @@
+.env
+store/
+__pycache__/
+served-page.html
+ui-check.js
+firebase-config.js
+.env.*
+!.env.example
+*debug-token*
+*debug_token*
+*debugToken*
+service-account*.json
+serviceAccount*.json

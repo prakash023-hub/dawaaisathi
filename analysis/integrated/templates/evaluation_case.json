@@ -1,0 +1,18 @@
+{
+  "case_id": "",
+  "document_group_id": "",
+  "split": "test",
+  "deidentified": false,
+  "permission_basis": "",
+  "reviewer_id": "",
+  "text": "",
+  "expected_medicines": [],
+  "expected_interactions": [],
+  "language": "en",
+  "source_url": "",
+  "source_version": "",
+  "license": "",
+  "reviewed_at": "",
+  "review_due": "",
+  "review_status": "pending"
+}

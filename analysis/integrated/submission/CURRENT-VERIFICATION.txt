@@ -1,0 +1,62 @@
+CURRENT-BUILD VERIFICATION — agent-observed results from the requested check
+Not clinical validation, pharmacist identity verification, language-accuracy study,
+whole-app certification, rights approval or a promise of hackathon eligibility.
+
+PASSED / ACTUALLY OBSERVED
+- 39 existing unittest cases ran, all passed (0.098 seconds reported by runner).
+  These cover the existing app/server/source behavior, not full voice/Firebase UI.
+- Real native Tesseract smoke check: synthetic image returned METFORMIN;
+  confirmation_required was true. This is not a Docker OCR check.
+- Docker Compose configuration validation exited 0.
+- Guided conversation progressed via typed answers: fictional metfornin, explicit
+  intermediate confirmation, optional strength and instructions skipped as unknown.
+  Final checkbox remained unchecked; Add to my list remained disabled until checked.
+  Browser speech-synthesis lifecycle progressed, but audible output was not heard
+  or assessed by the agent. No microphone recognition was attempted.
+- Checked transcription saved; consent-gated handoff copied medicine name into an
+  empty review workspace; main reviewer checkbox stayed unchecked.
+- RxNorm supplied rxnorm:6809, rxnorm:1161611 and rxnorm:1161610.
+- Desktop Chrome Firebase/App Check setup completed and returned actual ON_DEVICE
+  (on_device) with cloud consent unchecked. Suggested candidate rxnorm:6809/metformin.
+- Simulated fictional candidate confirmation plus separate full-list confirmation
+  produced a report at 2026-11-29T18:52:12.984476+00:00 UTC.
+- Actual saved evidence JSON was read: original metfornin, candidate rxnorm:6809,
+  inference_source on_device, cloud_consent false, safe false; bundled snapshot
+  not revalidated. No live label freshness or clinical suitability is asserted.
+  Copy saved privately under exports/DawaaiSathi-current-verification.json.
+- A separate in-app browser with explicit cloud consent returned actual IN_CLOUD
+  (in_cloud) for metfornin, with Needs pharmacist clarification because strength/
+  formulation did not distinguish supplied candidates. No candidate acceptance
+  control was offered. This verifies cloud execution and unresolved handling only.
+
+LIMITATION ACTUALLY OBSERVED
+- Glucophage 500 mg tablet: discovery took noticeably longer and returned no
+  compatible candidates, with the strength/formulation clarification notice.
+  No fields were stripped to force a result. This case did not reach model ranking.
+  Do not claim broad strength/formulation coverage or a selected-candidate cloud
+  export from these observations.
+
+BLOCKED / NOT CHECKED
+- Docker build/startup/OCR: daemon unavailable (socket absent). Configuration
+  parsing passed; actual container execution did not happen.
+- Real microphone recognition and audible read-aloud on the current device.
+- Cloud run selecting a candidate, both confirmations and cloud-route export.
+- Fresh-clone install on another machine, broader language/product coverage,
+  clinical efficacy, ownership/license rights, public URLs/video or submission.
+- No new tests or numerical accuracy/user metrics were created.
+
+The backend reports UTC; the report timestamp above is Nov 30 shortly after
+midnight IST. These results apply to the fingerprinted source below, not future edits.
+
+SOURCE SHA-256 (no live configuration/credentials included)
+{
+  "index.html": "1aeb2a07ee8aa92f4b1dabff0195d2564493203367f28a9e45c698807bc665ac",
+  "voice-list.js": "7fba382aee4ce5cbee5e25b1bf1db5197c35b77da117862ee500416b74435194",
+  "guided-voice.js": "efd8ca5ea15b4700694360285ff4ecd563b4e2b87c1265932871951bcc1a1907",
+  "ambiguity.js": "263455babaa4fc58ced8c6cee4b1ac4eb4f16fae4c132255657d6635edf6dc20",
+  "ambiguity.py": "9c9ec5ac2aa6233209ef157c527f3cbc7065a04518dfacf6e62ee4802758ae6b",
+  "app.py": "f1f4686a4b5ad2849e942fe463614e5ff6fc075e866110471d5d516cb504d648",
+  "server.py": "ffab9b7cf7b0ffaf0039f6c5b421b6a48668f5bb5ef8966da8d377c080344bb7",
+  "sources.py": "1b7d68832e09b137dde4cf1cd58a967f4824f1545699c6e2dea9aa63124ae457",
+  "requirements.txt": "537e5424af1682c1a007f8192219e05da7b756151164affdeb443e9df9581988"
+}

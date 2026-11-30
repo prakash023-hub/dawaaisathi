@@ -1,0 +1,11 @@
+# Loopback-only host publication; no secrets needed to start the main screen.
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    init: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

@@ -1,0 +1,69 @@
+DRAFT — NOT READY TO PASTE UNTIL THE ENTRANT FACTS BELOW ARE CONFIRMED
+DawaaiSathi
+A checked medicine list, bounded candidate review, and traceable reference evidence.
+
+PROBLEM AND VALUE
+Older adults and caregivers may find it difficult to prepare clear medicine lists.
+Uncertain transcription should not silently become confirmed medicine identity.
+This prototype connects editable voice/text capture with an optional human-reviewed
+terminology-and-label workflow. The intended audience is caregivers and pharmacist
+reviewers; user adoption and impact have not been measured.
+
+ONE DEMO PATH
+Speak or type one medicine at a time into separate name, reported strength and
+package-instructions fields. Correct the text and explicitly confirm transcription.
+Read back the user's own words or prepare a downloadable pharmacist note. An
+optional consent-gated handoff copies only name/strength fields to the reviewer workspace; the
+separate instructions field and audio are excluded. The reviewer must check that
+no directions/identifiers were misplaced in those fields.
+Review one uncertain medicine against a supplied candidate list. Confirm a
+supported candidate and then reconfirm the full medicine list before requesting
+reference evidence. Missing/unsupported cases require pharmacist clarification.
+Source links, dates/freshness and report downloads expose the review trail.
+The pharmacist note remains user-reported; it is not changed into medical advice.
+
+FIREBASE AI LOGIC IMPLEMENTATION
+The official pinned Web SDK (13.4.0) is imported by ambiguity.js and actually called
+by the review action. App Check is initialized; local debug tokens need private
+registration. A click calls initializeDeviceModel before the first await.
+Candidate discovery uses RxNorm and a configured reviewed catalog, examining a
+bounded terminology pool and returning at most five compatible candidates.
+getGenerativeModel uses ONLY_ON_DEVICE without cloud consent and PREFER_ON_DEVICE
+only with consent. generateContent receives one medicine fragment, the supplied
+candidate fields and bounded instructions. Structured output allows a supplied ID
+or UNRESOLVED. Browser validation rejects unknown IDs/malformed output, and the
+server rechecks ticket expiry, membership and confirmation before candidate lookup.
+The displayed actual route comes from response.inferenceSource, not selected mode.
+The full prompt is visible. SDK/model setup still requires network. Browser-reported
+routing is not server-attested proof, and human checkboxes do not authenticate a
+pharmacist's professional identity. No specific device-model version is claimed.
+
+PRE-EXISTING WORK AND EVENT CONTRIBUTION
+Pre-existing: PharmaLabel-AI local OCR, editable text, confirmation, drug reference
+lookup and report behavior; DawaaiSathi browser speech/transcription and note MVP.
+Extension implemented in this codebase: bounded hybrid ambiguity review, candidate
+membership/expiry checks, actual-route UI, cloud consent, review provenance, and
+structured voice/text capture connected by a limited explicit handoff.
+Eligible-period start/end dates: NOT CONFIRMED. The inherited Git branch has no
+commits, so it cannot establish build dates. Entrant must supply real dated records
+and verify which changes were completed after Nov 11 before submitting this claim.
+
+HONEST LIMITS
+The latest requested agent inspection observed actual on_device review with
+simulated confirmations and saved JSON, plus consented in_cloud UNRESOLVED. See
+CURRENT-VERIFICATION.txt and source hashes. This is not clinical validation.
+Microphone/audio, Docker and cloud-selected-candidate export remain unverified. No accuracy/user
+numbers, clinical validation, diagnosis, dose approval or interaction verdicts.
+Browser Web Speech may use remote audio services; only candidate-model inference
+can run on-device. The whole app is not offline or guaranteed local/private.
+Latin-script terminology and strength/formulation/concentration coverage are limited.
+The entrant confirms Wispr Flow was NOT used; development used Codex. No Wispr
+API is integrated. Optional legacy translation is outside this demo.
+
+REQUIRED BEFORE SUBMISSION
+Confirm build dates and actual manual results; obtain rights-holder ownership/license approval; install
+root LICENSE/NOTICE; publish reviewed source and run instructions; supply public
+repository URL and a public English/subtitled YouTube demo <=3:00. Repository/video
+URLs are not yet available. The entrant cannot currently certify licensing
+authority; this is a blocker, not merely a missing file. Hosted judge access is encouraged, not configured here.
+Official rules: https://firebasehybridaihackathon.devpost.com/rules

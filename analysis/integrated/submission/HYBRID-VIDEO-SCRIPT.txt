@@ -1,0 +1,47 @@
+HYBRID VIDEO — target 2:50, hard ceiling 3:00
+Production script only. Record actual functioning UI, English narration/captions.
+No OCR segment. No device-model version claim. Never fake a route badge/result.
+Use fictional words only and crop all tokens/config/identifiers out of recordings.
+Run MANUAL-CHECKS.md first; entrant must confirm which segments actually worked.
+
+0:00–0:15 — Problem
+“Unclear medicine text should not silently become a confirmed medicine. Our app
+connects a checked user-reported list with bounded AI candidate review.”
+
+0:15–0:40 — One app, checked list
+Speak only if microphone capture is confirmed on the actual build/device; otherwise
+say “I am using typed input; speech is unverified.” Show the editable separate
+fields, correction, transcription checkbox and add-entry action. Mention that
+browser speech may use remote services. Show note creation briefly.
+
+0:40–0:55 — Explicit handoff
+Inspect name/strength fields, select the handoff checkbox and copy to an empty
+workspace. “Package-instructions field and audio are excluded; we still check the
+other fields for misplaced information.” Nothing runs automatically.
+
+0:55–1:35 — Bounded on-device review
+Search actual terminology candidates. Show at most five records, full prompt,
+cloud consent OFF, and One-time AI setup. Click Review with on-device AI.
+Show the actual ON_DEVICE response only if entrant-confirmed and recorded.
+If it returns unresolved, show that actual outcome; never force a selection.
+Disclose any trimmed model-download/wait time.
+
+1:35–2:00 — Human gates and evidence
+For an actually supported suggestion, compare it with the fictional source,
+check candidate confirmation, then full-list confirmation. Show evidence source,
+date, freshness/bundled status and actual JSON export. This is a simulated reviewer
+action, not pharmacist validation. If unresolved, explain why no label follows.
+
+2:00–2:25 — Cloud segment ONLY IF ENTRANT CONFIRMS SUCCESS
+Show consent notice and exact prompt, explicit cloud checkbox, actual run, actual
+IN_CLOUD. A consent checkbox alone does not prove cloud execution. If unresolved,
+show the stop. If not confirmed/recorded, replace with a still view of the consent
+control and say “Cloud fallback is implemented but is not verified in this demo.”
+Never call a cloud candidate-selected/export path verified from an unresolved run.
+
+2:25–2:50 — Close
+“Source links and review provenance are reference evidence, not dose approval or
+prescription-safety clearance. We reused our OCR and voice MVP; the disclosed
+extension adds this bounded hybrid review and connected handoff.”
+Show public repository and actual period contribution dates once confirmed.
+No invented performance/user metrics. End before 3:00.

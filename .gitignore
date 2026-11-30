@@ -1,0 +1,15 @@
+# Local credentials and runtime artifacts. Examples are safe templates.
+.env
+.env.*
+!.env.example
+firebase-config.js
+*debug-token*
+*debug_token*
+*debugToken*
+service-account*.json
+serviceAccount*.json
+.venv/
+__pycache__/
+*.pyc
+analysis/integrated/store/
+exports/
